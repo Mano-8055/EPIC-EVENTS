@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EpicVents - Home</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f2f2f2;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #4f8cb7;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            font-size: 2rem;
+        }
+        .nav-links {
+            text-align: center;
+            background: #8361ad;
+            padding: 10px 0;
+        }
+        .nav-links a {
+            margin: 0 15px;
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 90vh;
+        }
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            display: flex;
+        }
+        .text-overlay {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 10rem;
+            font-family: "Brush Script MT", cursive;
+            font-weight: bold;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 3s ease-in-out;
+        }
+        .text-overlay.visible {
+            opacity: 1;
+        }
+        .content {
+            max-width:1500px;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        .event-section {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .event-section img {
+            width: 25%;
+            border-radius: 10px;
+            margin-right: 20px;
+        }
+        .event-text {
+            width: 60%;
+        }
+        .event-text h2 {
+            margin: 0;
+            color: #4f8cb7;
+        }
+        .event-text p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+        @media (max-width: 768px) {
+            .event-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .event-section img {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            .event-text {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        EpicVents - Event Management
+    </header>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="enquiry.html">Enquiry</a>
+    </div>
+
+    <div class="image-container">
+        <img src="front.jpg" alt="Event Management Banner">
+        <p class="text-overlay" id="text">EpicVents</p>
+    </div>
+
+    <div class="content">
+        <h2>Welcome to EpicVents</h2>
+        <p>Explore our services, know more about us, or send an enquiry to get started on your memorable event.</p>
+
+        <!-- Wedding Planning -->
+        <div class="event-section">
+            <img src="wedding.jpg" alt="Wedding Planning">
+            <div class="event-text">
+                <h2>Wedding Planning</h2>
+                <p>From intimate ceremonies to lavish receptions, we handle every detail to ensure your special day is flawless and unforgettable.</p>
+                <a href="wedding.html">Learn More</a>
+            </div>
+        </div>
+
+        <!-- Social Gatherings -->
+        <div class="event-section">
+            <img src="social.jpg" alt="Social Gatherings">
+            <div class="event-text">
+                <h2>Social Gatherings</h2>
+                <p>We create memorable social events, from family reunions to casual get-togethers, ensuring a wonderful experience.</p>
+                <a href="social.html">Learn More</a>
+            </div>
+        </div>
+
+        <!-- Birthday Party -->
+        <div class="event-section">
+            <img src="birthday.jpg" alt="Birthday Party">
+            <div class="event-text">
+                <h2>Birthday Parties</h2>
+                <p>Make birthdays extra special with our custom-themed decorations, fun activities, and delicious treats.</p>
+                <a href="birthday.html">Learn More</a>
+            </div>
+        </div>
+
+        <!-- Corporate Events -->
+        <div class="event-section">
+            <img src="corporate.jpg" alt="Corporate Events">
+            <div class="event-text">
+                <h2>Corporate Events</h2>
+                <p>We plan professional corporate events, from meetings to product launches, ensuring seamless execution.</p>
+                <a href="corporate.html">Learn More</a>
+            </div>
+        </div>
+
+        <!-- Inauguration Party -->
+        <div class="event-section">
+            <img src="inauguration.jpg" alt="Inauguration Party">
+            <div class="event-text">
+                <h2>Inauguration Parties</h2>
+                <p>Our expert planners help organize perfect inauguration events to make your new venture stand out.</p>
+                <a href="inauguration.html">Learn More</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        window.onload = function() {
+            document.getElementById("text").classList.add("visible");
+        };
+    </script>
+</body>
+</html>

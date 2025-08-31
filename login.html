@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGN IN Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: rgb(118, 160, 179);
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            padding: 30px;
+            z-index: 1000;
+            transition: background 0.5s ease-in-out;
+        }
+
+        .navbar.scrolled {
+            background: #4f8cb7;
+            backdrop-filter: none;
+        }
+
+        .nav-links {
+            margin-left: auto;
+        }
+
+        .nav-links a {
+            color: black;
+            text-decoration: none;
+            padding: 14px 20px;
+            transition: background 0.3s;
+            font-size: large;
+            font-variant: small-caps;
+            border-radius: 20px;
+        }
+
+        .nav-links a:hover {
+            background-color: #02b3ff;
+            color: white;
+            border-radius: 20px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        form {
+            width: 400px;
+            padding: 30px;
+            border: 2px solid white;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .formation {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        label {
+            color: white;
+            font-size: larger;
+            margin-bottom: 5px;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid black;
+            border-radius: 20px;
+            width: 100%;
+        }
+
+        .button {
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid black;
+            background-color: white;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: gray;
+            color: white;
+        }
+
+        p {
+            color: white;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar" id="navbar">
+        <h2 style="color: black;">EPIC EVENTS</h2>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="service.html">Services</a>
+            <a href="signin.html">Sign In</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <form>
+            <h1>SIGN IN</h1>
+            <div class="formation">
+                <label for="username"><strong>USERNAME</strong></label>
+                <input id="username" name="username" type="text" placeholder="Enter your name">
+            </div>
+            <div class="formation">
+                <label for="password"><strong>PASSWORD</strong></label>
+                <input id="password" name="password" type="password" placeholder="Enter your password">
+            </div>
+            <div class="button">
+                <button type="submit">Submit</button>
+            </div>
+            <p>Don't have an account? SIGN UP below.</p>
+            <div class="button">
+                <button type="button" onclick="window.location.href='login.html'">SIGN UP</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        window.addEventListener("scroll", function () {
+            let navbar = document.getElementById("navbar");
+            if (window.scrollY > 50) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        });
+    </script>
+
+</body>
+</html>

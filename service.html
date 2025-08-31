@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Epic Events</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            padding-top: 60px;
+            background: rgb(118, 160, 179);
+            text-align: center;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            padding: 10px;
+            z-index: 1000;
+            transition: background 0.5s ease-in-out;
+        }
+
+        .navbar.scrolled {
+            background: #4f8cb7;
+            backdrop-filter: none;
+        }
+
+        .navbars {
+            margin-left: auto;
+        }
+
+        .navbars a {
+            color: rgb(5, 4, 4);
+            text-decoration: none;
+            padding: 14px 20px;
+            transition: background 0.3s;
+            font-size: large;
+            font-variant: small-caps;
+            border-radius: 20px;
+            margin-right: 20px;
+        }
+
+        .navbars a:hover {
+            background-color: #02b3ff;
+            color: aliceblue;
+            border-radius: 20px;
+        }
+
+        h2 {
+            margin-left: 50px;
+            color: rgb(0, 0, 0);
+        }
+
+        .services-container {
+            margin-top: 80px;
+            padding: 20px;
+            background: url('./service\ page1\ blur.jpg') no-repeat center center/cover;
+        }
+
+        .service-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            margin: 10px auto;
+            width: 50%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .service-box:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        .image-container {
+            
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 50vh;
+        }
+
+        #service-name {
+            font-size: 60px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        #service-image {
+            width: 80%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Book Now Button Styling */
+        .book-now-btn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: #4f8cb7;
+            color: rgb(0, 0, 0);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease-in-out;
+        }
+
+        .book-now-btn:hover {
+            background-color: #02b3ff;
+            color: whitesmoke;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar" id="navbar">
+        <h2>EPIC EVENTS - Events Management</h2>
+        <div class="navbars">
+            <a href="index.html">Home</a>
+            <a href="index.html">About us</a>
+            <a href="service.html">Service</a>
+            <a href="login.html">Sign up</a>
+        </div>
+    </div>
+
+    <div class="services-container">
+        <h1>Our Services</h1>
+        <div class="service-box" onclick="changeImage('wedding.jpg', 'Wedding Planning')">Wedding Planning</div>
+        <div class="service-box" onclick="changeImage('birthday.jpg', 'Birthday Parties')">Birthday Parties</div>
+        <div class="service-box" onclick="changeImage('inauguration.jpg', 'Inauguration Events')">Inauguration Events</div>
+        <div class="service-box" onclick="changeImage('social.jpg', 'Social Gatherings')">Social Gatherings</div>
+        <div class="service-box" onclick="changeImage('corporate.jpg', 'Corporate Events')">Corporate Events</div>
+    </div>
+
+    <div class="image-container" id="image-section">
+        <p id="service-name">Wedding Planning</p>
+        <img id="service-image" src="wedding.jpg" alt="Service Image">
+        <button class="book-now-btn" onclick="bookService()">Book Now</button>
+    </div>
+
+    <script>
+        function changeImage(imagePath, serviceName) {
+            document.getElementById('service-image').src = imagePath;
+            document.getElementById('service-name').innerText = serviceName;
+
+            // Scroll smoothly to the image section
+            document.getElementById('image-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function bookService() {
+            let serviceName = document.getElementById('service-name').innerText;
+            alert("You have selected: " + serviceName + "\nProceeding to booking...");
+            // Redirect to booking page (Modify URL as needed)
+            window.location.href = "booking.html?service=" + encodeURIComponent(serviceName);
+        }
+
+        window.addEventListener("scroll", function () {
+            let navbar = document.getElementById("navbar");
+            if (window.scrollY > 50) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        });
+    </script>
+
+</body>
+</html>
